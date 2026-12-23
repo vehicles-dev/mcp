@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.vehicles/vehicles",
+  "title": "Vehicles.dev",
+  "description": "US vehicle data: VIN decode, live listings, market value, recalls, specs and ownership costs.",
+  "version": "0.1.3",
+  "websiteUrl": "https://vehicles.dev/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.vehicles.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Vehicles.dev API key. Get a free one at https://vehicles.dev/dashboard.",
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "Your vdev_ API key",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
